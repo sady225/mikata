@@ -421,7 +421,19 @@
         .voices-close { position:absolute; right:12px; top:10px; font-size:1.7rem; width:38px; height:38px; border:0; background:#eee; border-radius:50%; cursor:pointer; }
         .voices-source { font-size:.85rem; color:#56665f; border-top:1px solid #ddd; padding-top:12px; margin-top:20px; }
         .voices-source a { color:#16675b; }
-    </style>
+    
+        /* 第3回子育て勉強会 報告スライド */
+        .kcs-report-thumb { flex: 1 1 320px; min-width: 0; max-width: 320px; border: 1px solid #d4e4d9; border-radius: 10px; padding: 0; overflow: hidden; background: #fff; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+        .kcs-report-thumb svg { display: block; width: 100%; height: auto; }
+        .kcs-report-dialog { width: min(920px, 94vw); max-height: 92dvh; overflow: auto; border: 0; border-radius: 12px; padding: 18px; box-sizing: border-box; color: #17403b; }
+        .kcs-report-dialog::backdrop { background: rgba(0,0,0,.75); }
+        .kcs-report-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .kcs-report-dialog h2 { font-size: 1.15rem; margin: 0; }
+        .kcs-report-dialog button { font: inherit; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+        .kcs-report-dialog iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #eee; }
+        .kcs-report-dialog p { margin: 10px 0 0; font-size: .9rem; }
+        @media(max-width:560px) { .thumb-row:has(.kcs-report-thumb) { gap: 12px; flex-wrap: wrap; } .kcs-report-dialog { padding: 10px; } }
+</style>
 </head>
 <body>
     <div class="container">
@@ -772,28 +784,42 @@
                         <p>11月5日（木）に第3回地域連携会議を実施しました。</p>
                     </div>
                 </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2026.11.30</span>
+                    <div class="timeline-body">
+                        <h4>第3回 子育て勉強会<span class="timeline-badge">実施済み</span></h4>
+                        <p>11月30日（月）、喜名公民館にて読谷村青少年センターと共催しました。</p>
+                        <ul>
+                            <li>第1部：青少年センターの取り組み紹介</li>
+                            <li>第2部：参加者の自己紹介・感想・質疑（当初の意見交換会から変更）</li>
+                            <li>まとめ：「地域のやさしいカタチづくり」をテーマに、質疑・感想・自分にできることを付箋に記入</li>
+                        </ul>
+                        <div class="thumb-row">
+                            <button class="thumb" type="button" style="flex:0 1 150px;" data-modal-src="2026-kcs/kosodate-20261130-flyer.jpg" data-modal-cap="2026年11月30日 第3回 子育て勉強会のチラシ">
+                                <img src="2026-kcs/kosodate-20261130-flyer.jpg" alt="2026年11月30日 第3回 子育て勉強会のチラシ（喜名公民館・19:00〜21:00・参加無料・読谷村青少年センター共催）" loading="lazy">
+                            </button>
+                            <button class="kcs-report-thumb" id="kcsReportOpen" type="button" aria-haspopup="dialog" aria-controls="kcsReportModal">
+                                <svg viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="第3回子育て勉強会 開催報告・参加者の声">
+                                    <rect width="320" height="180" rx="10" fill="#f5faf6"/>
+                                    <rect width="320" height="35" rx="8" fill="#24654e"/>
+                                    <text x="16" y="23" font-size="13" font-weight="bold" fill="white">KCS　2026.11.30</text>
+                                    <text x="16" y="59" font-size="17" font-weight="bold" fill="#17403b">第3回 子育て勉強会</text>
+                                    <text x="16" y="84" font-size="15" fill="#17403b">開催報告・参加者の声</text>
+                                    <rect x="17" y="101" width="135" height="46" rx="5" fill="#e2eee6"/>
+                                    <rect x="164" y="101" width="139" height="46" rx="5" fill="#f8edd0"/>
+                                    <text x="84" y="128" text-anchor="middle" font-size="14" fill="#17403b">開催概要</text>
+                                    <text x="233" y="128" text-anchor="middle" font-size="14" fill="#17403b">参加者の声</text>
+                                    <text x="16" y="166" font-size="12" fill="#24654e">全2ページ　▶ 報告を見る</text>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="photo-note">チラシはタップで拡大、開催報告はタップで全2ページを表示します。</p>
+                    </div>
+                </li>
             </ul>
 
             <p class="timeline-subhead upcoming">今後の予定</p>
             <ul class="timeline">
-                <li class="timeline-item upcoming">
-                    <span class="timeline-date">2026.11.30</span>
-                    <div class="timeline-body">
-                        <h4>第3回 子育て勉強会<span class="timeline-badge upcoming">開催予定</span></h4>
-                        <p>11月30日（月）19:00〜21:00、喜名公民館。参加無料・どなたでも参加できます。読谷村青少年センターとの共催です。</p>
-                        <ul>
-                            <li>19:00〜20:00　第1部：青少年センターの取り組み</li>
-                            <li>休憩・ちょこっと小話（約10分）：受験生の勉強法〜AIをちょこっと活用〜</li>
-                            <li>20:10〜21:00　第2部：意見交換会「地域のやさしいカタチづくり」</li>
-                        </ul>
-                        <div class="thumb-row">
-                            <button class="thumb" type="button" style="flex:0 0 calc((100% - 48px) * 0.221);" data-modal-src="2026-kcs/kosodate-20261130-flyer.jpg" data-modal-cap="2026年11月30日 第3回 子育て勉強会のチラシ">
-                                <img src="2026-kcs/kosodate-20261130-flyer.jpg" alt="2026年11月30日 第3回 子育て勉強会のチラシ（喜名公民館・19:00〜21:00・参加無料・読谷村青少年センター共催）" loading="lazy">
-                            </button>
-                        </div>
-                        <p class="photo-note">チラシをタップで拡大表示します。</p>
-                    </div>
-                </li>
                 <li class="timeline-item upcoming">
                     <span class="timeline-date">2026.12.5</span>
                     <div class="timeline-body">
@@ -870,6 +896,12 @@
             </div>
         </footer>
     </div>
+
+    <dialog class="kcs-report-dialog" id="kcsReportModal" aria-labelledby="kcsReportTitle">
+        <header><h2 id="kcsReportTitle">第3回 子育て勉強会｜開催報告</h2><button type="button" id="kcsReportClose">閉じる ×</button></header>
+        <iframe id="kcsReportFrame" title="開催報告・参加者の声 全2ページ" allowfullscreen referrerpolicy="no-referrer"></iframe>
+        <p>表示されない場合は <a href="https://docs.google.com/presentation/d/1Uc8WaCQnq1MPyY9nmTsf492MTthve6fqCOy4iiY0BLU/edit" target="_blank" rel="noopener noreferrer">Googleスライドを別タブで開く</a>。</p>
+    </dialog>
 
     <div class="modal-overlay" id="photoModal">
         <button class="modal-close" type="button" id="modalClose" aria-label="閉じる">&times;</button>
@@ -972,6 +1004,20 @@
             close.addEventListener('click',hide);
             overlay.addEventListener('click',function(e){if(e.target===overlay)hide();});
             document.addEventListener('keydown',function(e){if(!overlay.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='Tab'){var nodes=Array.from(dialog.querySelectorAll('button,a[href]'));var first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+        })();
+
+        (function(){
+            var dialog=document.getElementById('kcsReportModal');
+            var trigger=document.getElementById('kcsReportOpen');
+            var frame=document.getElementById('kcsReportFrame');
+            trigger.addEventListener('click',function(){
+                if(typeof dialog.showModal!=='function'){window.open('https://docs.google.com/presentation/d/1Uc8WaCQnq1MPyY9nmTsf492MTthve6fqCOy4iiY0BLU/edit','_blank','noopener,noreferrer');return;}
+                frame.src='https://docs.google.com/presentation/d/1Uc8WaCQnq1MPyY9nmTsf492MTthve6fqCOy4iiY0BLU/preview';
+                dialog.showModal();
+            });
+            document.getElementById('kcsReportClose').addEventListener('click',function(){dialog.close();});
+            dialog.addEventListener('click',function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+            dialog.addEventListener('close',function(){frame.removeAttribute('src');trigger.focus();});
         })();
     </script>
 </body>
