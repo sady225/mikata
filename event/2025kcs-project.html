@@ -433,6 +433,41 @@
         .kcs-report-dialog iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #eee; }
         .kcs-report-dialog p { margin: 10px 0 0; font-size: .9rem; }
         @media(max-width:560px) { .thumb-row:has(.kcs-report-thumb) { gap: 12px; flex-wrap: wrap; } .kcs-report-dialog { padding: 10px; } }
+
+/* KCS presentation mode: scoped, no external libraries */
+#kcs-present-open { display:inline-block; padding:13px 22px; margin:4px; border:0; border-radius:8px; background:#17463d; color:white; font:inherit; font-weight:bold; cursor:pointer; }
+#kcs-present { box-sizing:border-box; width:96vw; max-width:none; height:94vh; height:94dvh; max-height:none; border:0; border-radius:12px; padding:0; color:#173b34; background:#f7faf7; overflow:hidden; }
+#kcs-present::backdrop { background:rgba(12,25,23,.88); }
+#kcs-present[open] { display:flex; flex-direction:column; }
+#kcs-present:fullscreen { width:100%; height:100%; border-radius:0; }
+#kcs-present .kp-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 16px; background:#17463d; color:white; }
+#kcs-present .kp-brand { font-weight:bold; flex:1; min-width:120px; }
+#kcs-present button,#kcs-present select { font:inherit; border:1px solid #a9c6b9; border-radius:7px; padding:8px 12px; background:white; color:#17463d; cursor:pointer; max-width:100%; }
+#kcs-present button:disabled { opacity:.45; cursor:default; }
+#kcs-present button:focus-visible,#kcs-present select:focus-visible { outline:3px solid #f1bc45; outline-offset:2px; }
+#kcs-present .kp-main { flex:1; min-height:0; overflow:auto; padding:clamp(14px,3vw,42px); display:flex; flex-direction:column; }
+#kcs-present .kp-slide { margin:auto; width:100%; max-width:1350px; box-sizing:border-box; }
+#kcs-present .kp-slide h2 { color:#17463d; border:0; padding:0; margin:0 0 .5em; font-size:clamp(25px,3.1vw,50px); line-height:1.2; }
+#kcs-present .kp-slide p,#kcs-present .kp-slide li { font-size:clamp(17px,2.1vw,30px); line-height:1.5; }
+#kcs-present .kp-slide .kp-note { font-size:clamp(13px,1.25vw,19px); color:#4b625a; }
+#kcs-present .kp-strategy { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(16px,3vw,40px); align-items:center; }
+#kcs-present .kp-strategy img { display:block; width:100%; max-height:57vh; object-fit:contain; }
+#kcs-present .kp-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+#kcs-present .kp-card { background:white; border:1px solid #b9d1c3; border-left:6px solid #24654e; border-radius:10px; padding:clamp(12px,2vw,26px); }
+#kcs-present .kp-card h3 { margin:0 0 8px; text-align:left; font-size:clamp(18px,2.2vw,33px); color:#17463d; font-weight:bold; }
+#kcs-present .kp-card p { margin:0; }
+#kcs-present .kp-number { font-size:clamp(30px,5vw,74px); font-weight:bold; color:#24654e; line-height:1.2; }
+#kcs-present .kp-footer { justify-content:space-between; }
+#kcs-present .kp-footer button { min-width:90px; }
+#kcs-present #kp-counter { font-variant-numeric:tabular-nums; }
+@media(max-width:700px) {
+ #kcs-present { width:100vw; height:100vh; height:100dvh; border-radius:0; }
+ #kcs-present .kp-strategy,#kcs-present .kp-cards { grid-template-columns:1fr; }
+ #kcs-present .kp-strategy img { max-height:42vh; }
+ #kcs-present .kp-bar { padding:8px; gap:6px; }
+ #kcs-present .kp-bar button,#kcs-present .kp-bar select { padding:7px; font-size:14px; }
+ #kcs-present .kp-brand { flex-basis:100%; }
+}
 </style>
 </head>
 <body>
@@ -441,6 +476,8 @@
         <h1>子どもたちが<br>真っ当な大人に成長する <br>“ご縁づくり”</h1>
         <h3>Kina Career education School 事業<br>地域協育振興プロジェクト</h3>
         <p style="text-align:center;margin:24px 0;"><a href="#kcs-nakama" style="display:inline-block;background:#24654e;color:#fff;padding:13px 24px;border-radius:8px;font-weight:bold;text-decoration:none;">地域で子どもを育てる仲間募集 ↓</a></p>
+
+        <p style="text-align:center;margin:12px 0;"><button id="kcs-present-open" type="button" aria-haspopup="dialog" aria-controls="kcs-present">▶ KCSプレゼンテーション</button></p>
 
         <div class="section">
             <h2>1. 事業の概要</h2>
@@ -994,6 +1031,19 @@
         <p>表示されない場合は <a href="https://docs.google.com/presentation/d/1Uc8WaCQnq1MPyY9nmTsf492MTthve6fqCOy4iiY0BLU/edit" target="_blank" rel="noopener noreferrer">Googleスライドを別タブで開く</a>。</p>
     </dialog>
 
+    <dialog id="kcs-present" aria-labelledby="kp-title">
+      <header class="kp-bar">
+        <span class="kp-brand" id="kp-title">KCS プレゼンテーション</span>
+        <label for="kp-select">目次</label><select id="kp-select" aria-label="発表項目"></select>
+        <button id="kp-full" type="button">全画面</button>
+        <button id="kp-close" type="button" autofocus>閉じる ×</button>
+      </header>
+      <div class="kp-main" id="kp-main"><section class="kp-slide" id="kp-slide" aria-live="polite"></section></div>
+      <footer class="kp-bar kp-footer">
+        <button id="kp-prev" type="button">← 前へ</button><span id="kp-counter" aria-live="polite"></span><button id="kp-next" type="button">次へ →</button>
+      </footer>
+    </dialog>
+
     <div class="modal-overlay" id="photoModal">
         <button class="modal-close" type="button" id="modalClose" aria-label="閉じる">&times;</button>
         <div>
@@ -1125,6 +1175,89 @@
             document.getElementById('kcsNovMatrixClose').addEventListener('click',function(){if(typeof dialog.close==='function'){dialog.close();}else{dialog.removeAttribute('open');trigger.focus();}});
             dialog.addEventListener('close',function(){trigger.focus();});
         })();
+
+(function(){
+  'use strict';
+  var d=document.getElementById('kcs-present'), opener=document.getElementById('kcs-present-open');
+  var slide=document.getElementById('kp-slide'), main=document.getElementById('kp-main'), select=document.getElementById('kp-select');
+  var prev=document.getElementById('kp-prev'), next=document.getElementById('kp-next'), full=document.getElementById('kp-full'), close=document.getElementById('kp-close');
+  var counter=document.getElementById('kp-counter'), index=0, returnFocus=null, priorOverflow='';
+  var pages=[];
+  function el(tag,txt,cls){var node=document.createElement(tag);if(txt)node.textContent=txt;if(cls)node.className=cls;return node;}
+  function card(parent,title,body){var c=el('div','','kp-card');c.append(el('h3',title),el('p',body));parent.append(c);}
+  function add(title,build){pages.push({title:title,build:build});}
+  var titles=['ICF（国際生活機能分類）','地域の本気の大人とのご縁づくり','成功循環モデル','多重知能理論'];
+  document.querySelectorAll('.strategy-card').forEach(function(source,i){
+    add(titles[i]||source.querySelector('h4').textContent,function(root){
+      var area=el('div','','kp-strategy'), image=source.querySelector('img').cloneNode(true);
+      image.removeAttribute('id');image.loading='eager';var words=el('div');words.append(el('p',source.querySelector('p').textContent));
+      image.addEventListener('error',function(){image.replaceWith(el('p','画像を表示できません。元のGoogleスライドをご参照ください。','kp-note'));});
+      area.append(image,words);root.append(area);
+    });
+  });
+  add('2026年度の基本方針',function(root){
+    var grid=el('div','','kp-cards');
+    card(grid,'属人的支援から地域の仕組みへ','特定の人や企業に依存せず、学校・地域・関係機関で役割を分ける。');
+    card(grid,'連携体制と成長記録','必要な情報を適切な権限・同意の範囲で共有し、本人の振り返りを支える。');
+    root.append(grid,el('p','学校・自治会・地域が協働して、子どもの自立と社会参加を支える。'));
+  });
+  add('子どもの状況に応じた地域連携',function(root){
+    var grid=el('div','','kp-cards');
+    card(grid,'登校・外出の状況','学校に通えるか、地域で外出・活動できるかを確認する。');
+    card(grid,'授業・教室への参加','学びや教室参加の状況に応じ、必要な支援を関係機関と相談する。');
+    root.append(grid,el('p','本人の希望と同意を起点に、学校・地域・関係機関の役割を検討する。'),el('p','第3回地域連携会議の趣旨を要約した説明です。正式な2つのマトリックスは発表用Googleスライド44枚目で確認してください。','kp-note'));
+  });
+  add('地域で育む子育て勉強会',function(root){
+    var grid=el('div','','kp-cards');
+    [['9月28日｜第1回','59件'],['10月26日｜第2回','54件'],['11月30日｜第3回','15件'],['3回の統合記録','128件']].forEach(function(x){
+      var c=el('div','','kp-card');c.append(el('h3',x[0]),el('div',x[1],'kp-number'));grid.append(c);
+    });
+    root.append(grid,el('p','※参加人数ではなく意見・感想等の記録件数。出典：2026年12月5日KCS実践報告（協議用）24枚目。','kp-note'));
+  });
+  add('これからのKCS｜仲間づくり',function(root){
+    var grid=el('div','','kp-cards');
+    card(grid,'一緒に学ぶ','子育て勉強会で地域の関わり方を考える。');
+    card(grid,'交流する','KCSゆくいカフェなどの交流機会を検討。');
+    card(grid,'地域を知る','地域探訪・キャリア教育の活動を知る。');
+    card(grid,'得意を生かす','企画・広報・運営協力など、希望に応じた関わり方を検討。');
+    var b=el('button','仲間募集・参加案内を見る');b.type='button';b.addEventListener('click',function(){finish();location.hash='kcs-nakama';document.getElementById('kcs-nakama').scrollIntoView();});
+    root.append(grid,el('p','今後の構想を含みます。具体的な参加条件・募集受付は確定後にご案内します。','kp-note'),b);
+  });
+  pages.forEach(function(p,i){var o=el('option',(i+1)+'｜'+p.title);o.value=String(i);select.append(o);});
+  function go(n){
+    index=Math.max(0,Math.min(pages.length-1,n));
+    var p=pages[index];slide.replaceChildren(el('h2',p.title));p.build(slide);
+    select.value=String(index);counter.textContent=(index+1)+' / '+pages.length;prev.disabled=index===0;next.disabled=index===pages.length-1;main.scrollTop=0;
+  }
+  function openAt(n){
+    if(d.open){go(n);return;}
+    if(typeof d.showModal!=='function'){return;}
+    returnFocus=document.activeElement;priorOverflow=document.body.style.overflow;
+    go(n);d.showModal();document.body.style.overflow='hidden';close.focus();
+  }
+  function finish(){if(document.fullscreenElement===d&&document.exitFullscreen){document.exitFullscreen().catch(function(){});}if(d.open)d.close();}
+  d.addEventListener('close',function(){if(document.fullscreenElement===d&&document.exitFullscreen)document.exitFullscreen().catch(function(){});document.body.style.overflow=priorOverflow;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();});
+  d.addEventListener('cancel',function(e){e.preventDefault();finish();});
+  opener.addEventListener('click',function(){openAt(0);});
+  document.querySelectorAll('.strategy-card img').forEach(function(img,i){
+    var b=el('button','図を拡大して説明');b.type='button';b.style.cssText='margin:4px 0 8px;padding:7px 12px;border:1px solid #24654e;border-radius:6px;background:white;color:#17463d;cursor:pointer;font:inherit';
+    b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','kcs-present');img.after(b);b.addEventListener('click',function(){openAt(i);});
+  });
+  prev.addEventListener('click',function(){go(index-1);});next.addEventListener('click',function(){go(index+1);});
+  select.addEventListener('change',function(){go(Number(select.value));});close.addEventListener('click',finish);
+  full.hidden=typeof d.requestFullscreen!=='function'||!document.fullscreenEnabled;
+  full.addEventListener('click',function(){if(document.fullscreenElement===d){document.exitFullscreen().catch(function(){});}else{d.requestFullscreen().catch(function(){full.textContent='全画面非対応';});}});
+  document.addEventListener('fullscreenchange',function(){full.textContent=document.fullscreenElement===d?'全画面解除':'全画面';});
+  d.addEventListener('keydown',function(e){
+    if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(index+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(index-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(pages.length-1);}
+  });
+  if(typeof d.showModal!=='function'){opener.hidden=true;document.querySelectorAll('.strategy-card button[aria-controls="kcs-present"]').forEach(function(b){b.hidden=true;});}
+  if(location.hash==='#kcs-presentation')openAt(0);
+})();
     </script>
 </body>
 </html>
